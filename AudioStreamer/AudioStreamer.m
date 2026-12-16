@@ -2244,6 +2244,7 @@ static void ASReadStreamCallBack(CFReadStreamRef aStream, CFStreamEventType even
     assert(!waitingOnBuffer);
     [self createQueue];
     if ([self isDone]) return; // Queue creation failed. Abort.
+    if (_outputQueueCreated) _outputQueueCreated(audioQueue);
   }
 
   audioBytesReceived += inNumberBytes;

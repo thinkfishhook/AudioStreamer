@@ -472,6 +472,13 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readwrite, weak, nullable) id <AudioStreamerDelegate> delegate;
 
 /**
+ * Optional setup hook called after output queue configuration, before any
+ * audio is enqueued. Set before start. The streamer owns and disposes the
+ * queue. Keep any installed processing tap's context alive through stop.
+ */
+@property (nonatomic, copy, nullable) void (^outputQueueCreated)(AudioQueueRef queue);
+
+/**
  * @brief Tests whether the stream is playing
  *
  * @details Returns YES if the stream is playing, NO Otherwise
